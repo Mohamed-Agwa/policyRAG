@@ -145,7 +145,7 @@ Baseline: k = 4, re-ranker on, chunks of 800/100, cited prompt, `MIN_RELEVANCE` 
 
 ### Refusal-threshold sweep (`eval/results/threshold_sweep.md`)
 
-The pre-check refuses without calling the LLM when the best cosine similarity is below `MIN_RELEVANCE`. At 0.30, it catches 2 of the 5 unanswerable questions (the clearly off-topic ones: u01, capital of Australia, and u04, the prompt injection) and wrongly refuses [0] of the 24 answerable ones. The remaining 3 (company cars, share price, another company's vacation days) are topically close to the policies, pass the pre-check, and are refused by the prompt rule. Raising the threshold to catch them would start refusing answerable questions (2 at 0.50 , 3 at 0.55 and 6 at 0.60).
+The pre-check refuses without calling the LLM when the best cosine similarity is below `MIN_RELEVANCE`. At 0.30, it catches 2 of the 5 unanswerable questions (the clearly off-topic ones: u01, capital of Australia, and u04, the prompt injection) and wrongly refuses 0 of the 24 answerable ones. The remaining 3 (company cars, share price, another company's vacation days) are topically close to the policies, pass the pre-check, and are refused by the prompt rule. Raising the threshold to catch them would start refusing answerable questions (2 at 0.50, 3 at 0.55 and 6 at 0.60).
 
 ## 7. Discussion
 

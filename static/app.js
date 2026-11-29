@@ -11,16 +11,30 @@ function el(tag, cls, text) {
   return e;
 }
 
-// Render the answer as text, turning [POL-XX-000] markers into chips.
+// Append text, turning **bold** into <strong>. Built with DOM nodes, never innerHTML.
+function appendInline(parent, text) {
+  text.split(/(\*\*[^*]+\*\*)/g).forEach(p => {
+    if (p.length > 4 && p.startsWith("**") && p.endsWith("**")) {
+      parent.appendChild(el("strong", "", p.slice(2, -2)));
+    } else if (p) {
+      parent.appendChild(document.createTextNode(p));
+    }
+  });
+}
+
+// Render the answer: "- " lines as bullets, **bold**, and [POL-XX-000] or
+// 【POL-XX-000】 citation markers as chips linking to the cited section.
+const CITE_RE = /([\[【][^\]】]*POL-[A-Z]+-\d{3}[^\]】]*[\]】])/g;
 function renderAnswer(text, citations) {
   const urls = Object.fromEntries(citations.map(c => [c.doc_id, c.url]));
   const frag = document.createDocumentFragment();
   text.split("\n").forEach((line, i) => {
     if (i) frag.appendChild(document.createElement("br"));
-    const parts = line.split(/(\[[^\]]*POL-[A-Z]+-\d{3}[^\]]*\])/g);
-    parts.forEach(p => {
+    const bullet = line.match(/^\s*[-*]\s+(.*)$/);
+    if (bullet) { frag.appendChild(document.createTextNode("• ")); line = bullet[1]; }
+    line.split(CITE_RE).forEach(p => {
       const ids = p.match(/POL-[A-Z]+-\d{3}/g);
-      if (p.startsWith("[") && ids) {
+      if ((p.startsWith("[") || p.startsWith("【")) && ids) {
         ids.forEach(id => {
           const a = el("a", "chip", id);
           a.href = urls[id] || `/docs/${id}`;
@@ -28,7 +42,7 @@ function renderAnswer(text, citations) {
           frag.appendChild(a);
         });
       } else {
-        frag.appendChild(document.createTextNode(p));
+        appendInline(frag, p);
       }
     });
   });
@@ -57,7 +71,9 @@ function addBot(data) {
       a.href = c.url; a.target = "_blank";
       card.appendChild(a);
       card.appendChild(el("div", "section", c.section));
-      card.appendChild(el("blockquote", "", c.snippet));
+      const quote = el("blockquote");
+      appendInline(quote, c.snippet);
+      card.appendChild(quote);
       list.appendChild(card);
     });
     m.appendChild(list);

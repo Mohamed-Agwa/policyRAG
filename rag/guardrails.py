@@ -17,6 +17,8 @@ from .prompts import REFUSAL
 
 DOC_ID_RE = re.compile(r"POL-[A-Z]+-\d{3}")
 BRACKET_RE = re.compile(r"\[([^\[\]]*POL-[A-Z]+-\d{3}[^\[\]]*)\]")
+# gpt-oss often cites with full-width lenticular brackets, e.g. 【POL-HR-003】.
+FULLWIDTH_RE = re.compile(r"【([^【】]*POL-[A-Z]+-\d{3}[^【】]*)】")
 MAX_QUESTION_CHARS = 1000
 
 _REFUSAL_PATTERNS = [
@@ -46,6 +48,8 @@ def is_refusal(text: str) -> bool:
 
 def clean_citations(text: str, allowed_ids: set[str]) -> tuple[str, list[str]]:
     """Keep only allowed doc IDs inside [..] citations; return text + ordered IDs."""
+    # Normalise 【...】 citations to [...] so they are validated like any other.
+    text = FULLWIDTH_RE.sub(lambda m: f"[{m.group(1)}]", text)
     found: list[str] = []
 
     def repl(match: re.Match) -> str:

@@ -35,3 +35,15 @@ def test_health_and_pages_are_not_limited(make_pipeline, settings):
     for _ in range(5):
         assert client.get("/health").status_code == 200
         assert client.get("/").status_code == 200
+
+
+def test_chat_works_with_rate_limiting_disabled(make_pipeline, settings):
+    import gc
+
+    s = settings.with_overrides(rate_limit_enabled=False)
+    app = create_app(pipeline=make_pipeline(use_cache=False), settings=s)
+    app.testing = True
+    gc.collect()  # the limiter used to be collected here, breaking /chat
+    client = app.test_client()
+    for _ in range(3):
+        assert client.post("/chat", json=QUESTION).status_code == 200

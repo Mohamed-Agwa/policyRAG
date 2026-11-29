@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_token_f1_ignores_citations_and_commas():
     assert token_f1("EGP 15,000 per year [POL-HR-008]", "EGP 15000 per year") == 1.0
     assert token_f1("nothing related", "EGP 600 per month") == 0.0
+    assert token_f1("EGP 600 per month【POL-HR-005】", "EGP 600 per month") == 1.0
 
 
 def test_key_fact_match():

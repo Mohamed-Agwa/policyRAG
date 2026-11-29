@@ -8,7 +8,7 @@ from collections import Counter
 
 import numpy as np
 
-_CITATION = re.compile(r"\[[^\]]*POL-[A-Z]+-\d{3}[^\]]*\]")
+_CITATION = re.compile(r"[\[【][^\]】]*POL-[A-Z]+-\d{3}[^\]】]*[\]】]")  # [..] or 【..】
 _ARTICLES = re.compile(r"\b(a|an|the)\b")
 
 

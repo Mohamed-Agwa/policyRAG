@@ -69,6 +69,10 @@ def create_app(pipeline: PolicyRAG | None = None, settings=None) -> Flask:
         headers_enabled=True,        # adds X-RateLimit-* and Retry-After headers
         enabled=settings.rate_limit_enabled,
     )
+    # Keep a strong reference. Flask-Limiter's route decorator only holds a weak
+    # one, so with RATE_LIMIT_ENABLED=false the limiter was garbage-collected
+    # and every /chat request failed with HTTP 500.
+    app.extensions["policy_rag_limiter"] = limiter
     # Per-process state. Gunicorn may import this module in its master process
     # and then fork the worker, so nothing heavy (threads, locks held, models)
     # may be created at import time. Everything below is (re)initialised lazily

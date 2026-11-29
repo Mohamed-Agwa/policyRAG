@@ -30,8 +30,8 @@ See [design-and-evaluation.md](design-and-evaluation.md) for design decisions an
 ## 2. Set up (once)
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Mohamed-Agwa/policyRAG.git
+cd policyRAG
 
 # Create and activate a virtual environment
 python3.11 -m venv .venv
@@ -134,7 +134,7 @@ Example response (shortened):
 pytest -q
 ```
 
-The 40 tests use a deterministic fake embedder and a fake LLM, so they need no API key and no
+The 42 tests use a deterministic fake embedder and a fake LLM, so they need no API key and no
 model downloads. They cover ingestion of all three formats, chunk metadata, the guardrails,
 every endpoint, citation validation, caching and the evaluation metrics. The same tests run in
 GitHub Actions on every push and pull request (`.github/workflows/ci.yml`).
@@ -152,7 +152,7 @@ python -m eval.run_eval
 # 2) Latency, end to end over HTTP, with caching disabled (start the app first in another terminal)
 python -m eval.latency --url http://127.0.0.1:5000 --n 20
 #    -> eval/results/latency_local.json
-#    After deploying: python -m eval.latency --url https://<your-app>.onrender.com --n 20
+#    After deploying: python -m eval.latency --url https://nilebyte-policy-assistant.onrender.com --n 20
 
 # 3) Ablations: k, chunk size, re-ranker, prompt (about 1 hour the first time)
 python -m eval.ablations
@@ -182,7 +182,7 @@ can also raise the pause between calls with `python -m eval.run_eval --sleep 5`.
 3. When asked, enter the `GROQ_API_KEY` value. The other settings come from `render.yaml`.
 4. Wait for the build. It installs dependencies, builds the index and downloads the models.
    The first build takes about 5 to 10 minutes.
-5. Open `https://<your-app>.onrender.com/health` and check that you see `"status": "ok"`.
+5. Open `https://nilebyte-policy-assistant.onrender.com/health` and check that you see `"status": "ok"`.
 6. Put the URL in `deployed.md`.
 
 **Optional: deploy only after CI passes.** In Render, go to Settings, copy the **Deploy Hook**
