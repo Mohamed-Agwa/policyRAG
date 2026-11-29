@@ -163,6 +163,11 @@ python -m eval.ablations
 # 4) Judge vs human agreement: fill in the human_* columns of
 #    eval/results/baseline/human_check.csv (true/false), then:
 python -m eval.agreement
+
+
+# 5) Refusal-threshold sweep: no LLM calls, no API key needed
+python -m eval.threshold_sweep
+#    -> eval/results/threshold_sweep.md: questions caught vs wrongly refused per MIN_RELEVANCE
 ```
 
 Paste the tables from `eval/results/` into `design-and-evaluation.md` (section 6).
