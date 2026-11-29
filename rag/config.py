@@ -76,6 +76,10 @@ class Settings:
     collection: str = field(default_factory=lambda: os.getenv("CHROMA_COLLECTION", "nilebyte_policies"))
     cache_path: Path = field(default_factory=lambda: _path("LLM_CACHE_PATH", "cache/llm_cache.sqlite"))
     use_cache: bool = field(default_factory=lambda: _bool("USE_LLM_CACHE", True))
+    # Rate limiting for POST /chat, per visitor IP address. Flask-Limiter syntax;
+    # separate several limits with ";". Protects the Groq quota on a public URL.
+    rate_limit: str = field(default_factory=lambda: os.getenv("RATE_LIMIT", "10 per minute;200 per day"))
+    rate_limit_enabled: bool = field(default_factory=lambda: _bool("RATE_LIMIT_ENABLED", True))
 
     seed: int = field(default_factory=lambda: int(os.getenv("SEED", "42")))
 

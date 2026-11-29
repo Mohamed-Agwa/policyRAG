@@ -22,6 +22,9 @@ from threading import Lock
 
 import markdown as md
 from flask import Flask, abort, jsonify, render_template, request, send_file
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from rag.config import get_settings
 from rag.guardrails import InvalidQuestion
@@ -54,6 +57,18 @@ def create_app(pipeline: PolicyRAG | None = None, settings=None) -> Flask:
     app = Flask(__name__)
     app.config["JSON_SORT_KEYS"] = False
     settings = settings or (pipeline.settings if pipeline else get_settings())
+    # Render puts a proxy in front of the app, so every request seems to come
+    # from 127.0.0.1. ProxyFix trusts one X-Forwarded-For hop, so that
+    # request.remote_addr is the visitor's real IP address. The rate limiter
+    # needs that; otherwise all visitors would share a single limit.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
+    limiter = Limiter(
+        get_remote_address,          # one counter per visitor IP address
+        app=app,
+        storage_uri="memory://",     # fine for a single Gunicorn worker
+        headers_enabled=True,        # adds X-RateLimit-* and Retry-After headers
+        enabled=settings.rate_limit_enabled,
+    )
     # Per-process state. Gunicorn may import this module in its master process
     # and then fork the worker, so nothing heavy (threads, locks held, models)
     # may be created at import time. Everything below is (re)initialised lazily
@@ -107,7 +122,14 @@ def create_app(pipeline: PolicyRAG | None = None, settings=None) -> Flask:
     def index():
         return render_template("index.html", company="Nile Byte Technologies")
 
+    @app.errorhandler(429)
+    def too_many_requests(exc):
+        # Raised by Flask-Limiter when a visitor exceeds RATE_LIMIT.
+        return jsonify(error=f"Too many questions from your address (limit: {exc.description}). "
+                             "Please wait a moment and try again."), 429
+
     @app.post("/chat")
+    @limiter.limit(lambda: settings.rate_limit)
     def chat():
         t0 = time.perf_counter()
         payload = request.get_json(silent=True) or {}
