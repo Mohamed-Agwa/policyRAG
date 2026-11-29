@@ -207,7 +207,8 @@ All settings are environment variables. See `.env.example`.
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | 800 / 100 | Chunking (characters) |
 | `MAX_TOKENS` / `MAX_ANSWER_WORDS` | 1024 / 180 | API token cap (includes the model's hidden reasoning) / visible answer word cap |
 | `USE_LLM_CACHE` | true | Cache LLM responses in SQLite |
-
+| `RATE_LIMIT` | `10 per minute;200 per day` | Maximum `/chat` requests per visitor IP; extra requests get HTTP 429 |
+| `RATE_LIMIT_ENABLED` | true | Turn rate limiting on or off |
 ## 9. Project structure
 
 ```

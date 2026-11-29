@@ -75,6 +75,7 @@ unit-tested and switched off for ablations.
 | Always cite | Citations are parsed from the answer, and only document IDs that were actually retrieved are kept; invented IDs are removed from the text. If the model gives no valid citation, the top retrieved document is attached and flagged `citation_inferred`, so no answer is returned uncited. Each citation carries the title, section, a snippet and a link. |
 | Output length | `max_tokens = 1024` at the API (this budget includes gpt-oss's hidden reasoning tokens), the "at most 180 words" prompt rule, and a server-side word cap that cuts at a sentence boundary. |
 | Input validation | The question must be a non-empty string of at most 1,000 characters; otherwise the server returns HTTP 400. |
+| Rate limiting | `POST /chat` is limited per visitor IP (default 10 per minute and 200 per day, `RATE_LIMIT`) with Flask-Limiter; extra requests get HTTP 429 with a `Retry-After` header. The public URL would otherwise let one visitor use up the shared Groq free quota. Behind Render's proxy, `ProxyFix` reads the visitor's real IP from `X-Forwarded-For`. |
 | Prompt injection | Context sits between delimiters and is declared to be data; the rules forbid following instructions found in the context or the question. Tested by evaluation question `u04`. |
 | Transparency | The UI states that the user is talking to an AI assistant that answers only from policy documents. |
 
