@@ -1,6 +1,6 @@
 # Nile Byte Policy Assistant
 
-![CI](https://github.com/<your-username>/<your-repo>/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Mohamed-Agwa/policyRAG/actions/workflows/ci.yml/badge.svg)
 
 A Retrieval-Augmented Generation (RAG) app that answers employee questions about the
 company policies of **Nile Byte Technologies** (a fictional 300-person software company in
@@ -10,10 +10,8 @@ Cairo), with citations, source snippets and links to the exact policy section.
 - **Stack:** Flask, LangChain (LCEL), Chroma, FastEmbed (`all-MiniLM-L6-v2` embeddings and an
   `ms-marco-MiniLM-L-6-v2` cross-encoder re-ranker on ONNX Runtime), Groq free API
   (`openai/gpt-oss-120b`)
-- **Guardrails:** out-of-corpus refusal, citation validation, length limits, prompt-injection
-  resistance
-- **Evaluation:** 29 questions; groundedness, citation accuracy, latency p50/p95, key-fact
-  match, token F1, hit rate, judge-vs-human agreement and 7 ablations
+- **Guardrails:** out-of-corpus refusal, citation validation, length limits, per-visitor rate limiting,   prompt-injection resistance
+- **Evaluation:** 29 questions; groundedness, citation accuracy, latency p50/p95, key-fact match, token F1, hit rate, refusal-threshold sweep, judge agreement with two independent annotators, and 7 ablations
 - **CI/CD:** GitHub Actions on every push/PR, with optional deploy to Render after tests pass
 
 See [design-and-evaluation.md](design-and-evaluation.md) for design decisions and results.
@@ -136,7 +134,7 @@ Example response (shortened):
 pytest -q
 ```
 
-The 31 tests use a deterministic fake embedder and a fake LLM, so they need no API key and no
+The 40 tests use a deterministic fake embedder and a fake LLM, so they need no API key and no
 model downloads. They cover ingestion of all three formats, chunk metadata, the guardrails,
 every endpoint, citation validation, caching and the evaluation metrics. The same tests run in
 GitHub Actions on every push and pull request (`.github/workflows/ci.yml`).
@@ -216,7 +214,9 @@ All settings are environment variables. See `.env.example`.
 | `USE_LLM_CACHE` | true | Cache LLM responses in SQLite |
 | `RATE_LIMIT` | `10 per minute;200 per day` | Maximum `/chat` requests per visitor IP; extra requests get HTTP 429 |
 | `RATE_LIMIT_ENABLED` | true | Turn rate limiting on or off |
+
 ## 9. Project structure
+
 
 ```
 app.py                     Flask app (/, /chat, /health, /docs)
@@ -232,7 +232,7 @@ rag/
 templates/, static/        chat UI and the source-document viewer
 data/policies/             the corpus (12 files)
 corpus_src/                Markdown source of the PDF policy (scripts/build_pdf.py)
-eval/                      questions, evaluation, judge, latency, ablations, agreement
+eval/                      questions, evaluation, judge, latency, ablations, threshold sweep, agreement
 tests/                     pytest suite (fake LLM + fake embeddings)
 .github/workflows/ci.yml   CI (and optional Render deploy)
 render.yaml                Render blueprint

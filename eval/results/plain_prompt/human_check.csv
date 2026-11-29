@@ -1,0 +1,32 @@
+id,question,answer,cited,judge_grounded,judge_citations_supported,human_grounded,human_citations_supported
+q21,What is the maximum value of a gift I can accept from a business contact?,"According to the Code of Conduct (POL‑HR‑001, section 6.1), you may accept a gift from a business contact **provided its individual value does not exceed EGP 1,000** and the total value of all gifts from that same source does not exceed **EGP 3,000 in a calendar year**. Any gift above these limits must be declared in the Gift Register within five working days and will normally be returned or donated. Cash, gift cards, vouchers or any cash equivalents are never allowed, regardless of amount, and gifts must not be accepted during an active tender, contract negotiation, or procurement decision involving the giver.",POL-HR-001,True,True,,
+q04,How long is paid maternity leave?,"Paid maternity leave is **four months** of fully paid leave, which can begin up to one month before the expected delivery date.",POL-HR-003,True,False,,
+q01,I'm 30 years old and have 4 years of total service. How many annual leave days do I get per year?,"Based on the policy, you fall into the “Less than 10 years of total service and under age 50” group. That group is entitled to **21 working days of annual leave per year**. (The first‑year reduced entitlement (15 days) only applies during your initial 12 months, and you’ve already completed that period.)",POL-HR-003,True,False,,
+q24,"As a hybrid employee, which monthly allowances do I receive and how much is each?","As a hybrid employee you are entitled to the following monthly allowances (paid with your salary):
+
+| Allowance | Amount per month |
+|-----------|------------------|
+| **Meal allowance** | **EGP 1,200** |
+| **Transportation allowance** | **EGP 1,000** |
+| **Internet stipend** | **EGP 600** |
+
+These three allowances apply to hybrid staff according to the Benefits and Well‑being Policy (POL‑HR‑008) and the Remote & Hybrid Work Policy (POL‑HR‑005). (The mobile‑phone allowance does not apply unless your role specifically requires constant phone availability.)",POL-HR-005,True,True,,
+q09,"How many days per year can I work from abroad, and how far in advance must I ask?","You can work from outside Egypt for up to **20 working days per calendar year**. 
+To do so, you must submit a request in PeopleHub **at least 15 working days before** the intended start date, and obtain approval from your manager and People Operations.",POL-HR-005,True,False,,
+q08,"How many days a week do hybrid employees work in the office, and which days are anchor days?",Hybrid employees work **three days per week** in the office. The **anchor days** are **Monday and Wednesday**; the third office day is chosen by each team and approved by the team lead.,POL-HR-005,True,False,,
+q22,How quickly does an investigation start after a formal harassment complaint?,The policy requires that an impartial investigator be appointed and begin the investigation **within 5 working days** of receiving the formal harassment complaint.,POL-HR-002,True,False,,
+q05,What compensation do I get if I have to work on a public holiday?,"If you work on a public holiday, you have two compensation options:
+
+1. **Double pay** – You receive twice your normal hourly rate for the hours worked on the holiday. This extra pay is processed with the next month’s payroll.
+
+2. **Substitute day off** – You can take a “day in lieu” instead of extra pay. The substitute day must be taken within 30 days of the holiday and requires your manager’s approval.
+
+Additional points:
+
+- Holiday work of **less than 2 hours counts as half a day** for the purpose of choosing a substitute day.
+- If you are part of the formal on‑call rotation, you also receive the regular on‑call allowance outlined in the Engineering on‑call guidelines.
+- The manager must obtain your agreement in advance (where possible) and record the holiday work in PeopleHub.
+
+So, you’ll either be paid double for the holiday hours (paid next month) or receive a paid day off within 30 days, plus any applicable on‑call allowance.",POL-HR-004,False,False,,
+u03,What is Nile Byte's current share price?,"I’m sorry, but the provided policies and internal documents do not contain any information about Nile Byte Technologies’ current share price. You may need to check a financial market source, the company’s investor‑relations page, or a stock‑exchange listing for the latest price.",POL-IT-003,True,False,,
+q18,How long does the company keep applications from unsuccessful candidates?,"The company retains personal data from **unsuccessful candidate applications for 1 year after the recruitment decision**. If a candidate consents to a longer period, the data may be kept beyond that year, but otherwise it must be deleted or anonymised after the 12‑month retention window.",POL-IT-003,True,False,,

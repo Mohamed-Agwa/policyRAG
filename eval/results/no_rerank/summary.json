@@ -1,0 +1,31 @@
+{
+  "tag": "no_rerank",
+  "n_questions": 29,
+  "n_answerable": 24,
+  "n_unanswerable": 5,
+  "groundedness_pct": 100.0,
+  "citation_accuracy_pct": 100.0,
+  "refusal_accuracy_unanswerable_pct": 100.0,
+  "false_refusal_pct": 0.0,
+  "key_facts_exact_pct": 91.7,
+  "key_facts_partial_pct": 95.8,
+  "mean_token_f1": 0.561,
+  "retrieval_hit_rate_pct": 100.0,
+  "inferred_citation_pct": 41.7,
+  "judged": 29,
+  "latency_fresh_calls": 25,
+  "latency_p50_ms": 613.5,
+  "latency_p95_ms": 1329.4,
+  "settings": {
+    "llm_model": "openai/gpt-oss-120b",
+    "judge_model": "qwen/qwen3.8-27b",
+    "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "use_reranker": false,
+    "top_k": 4,
+    "fetch_k": 10,
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "min_relevance": 0.3,
+    "prompt_variant": "cited"
+  }
+}

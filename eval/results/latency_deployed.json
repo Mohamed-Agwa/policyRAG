@@ -1,0 +1,133 @@
+{
+  "target": "https://nilebyte-policy-assistant.onrender.com",
+  "n": 20,
+  "p50_ms": 823.5,
+  "p95_ms": 1047.2,
+  "mean_ms": 829.7,
+  "max_ms": 1284.1,
+  "n_llm_calls": 19,
+  "p50_llm_ms": 825.0,
+  "p95_llm_ms": 1059.6,
+  "samples": [
+    {
+      "id": "q19",
+      "ms": 825.0,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q15",
+      "ms": 861.4,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q11",
+      "ms": 812.3,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q23",
+      "ms": 817.1,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q22",
+      "ms": 979.7,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q07",
+      "ms": 896.5,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q06",
+      "ms": 1034.7,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q13",
+      "ms": 769.9,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q12",
+      "ms": 936.4,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q16",
+      "ms": 890.8,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q10",
+      "ms": 644.5,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "u01",
+      "ms": 472.2,
+      "refused": true,
+      "llm_called": false
+    },
+    {
+      "id": "q20",
+      "ms": 1284.1,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "u05",
+      "ms": 930.4,
+      "refused": true,
+      "llm_called": true
+    },
+    {
+      "id": "q17",
+      "ms": 822.0,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "u03",
+      "ms": 607.4,
+      "refused": true,
+      "llm_called": true
+    },
+    {
+      "id": "q02",
+      "ms": 745.1,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q14",
+      "ms": 994.0,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q03",
+      "ms": 633.2,
+      "refused": false,
+      "llm_called": true
+    },
+    {
+      "id": "q18",
+      "ms": 638.1,
+      "refused": false,
+      "llm_called": true
+    }
+  ]
+}

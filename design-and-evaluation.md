@@ -1,8 +1,5 @@
 # Design and Evaluation
 
-> **Fill in before submitting:** replace every `TBD` in sections 6 and 7 with the numbers from
-> `eval/results/` (see README section 6), and update the discussion to match your results.
-
 ## 1. Overview
 
 The Nile Byte Policy Assistant answers employee questions about the policies of a fictional
@@ -104,8 +101,7 @@ fixed rubric and must return JSON. To validate it, 10 answers are sampled (seed 
 by hand by two annotators independently, and the agreement is reported (`eval/agreement.py`).
 The second annotator labels a blind copy without the judge's verdicts or the first annotator's
 labels (`eval/make_annotation_sheet.py`). We report judge-vs-human agreement for each annotator
-and inter-annotator agreement (percent agreement and Cohen's kappa); disagreements were
-discussed and resolved.
+and inter-annotator agreement (percent agreement and Cohen's kappa); any disagreements were to be discussed and resolved; there were none.
 
 **Reproducibility:**
 - Fixed seed 42.
@@ -116,47 +112,57 @@ discussed and resolved.
 
 ## 6. Results
 
-Baseline: k = 4, re-ranker on, chunks of 800/100, cited prompt. Run on TBD (date).
+Baseline: k = 4, re-ranker on, chunks of 800/100, cited prompt, `MIN_RELEVANCE` = 0.30. Evaluation run on 22 November 2026.
 
 | Metric | Result |
 | --- | --- |
-| Groundedness | TBD % |
-| Citation accuracy | TBD % |
-| Refusal accuracy (unanswerable) | TBD % (TBD/5) |
-| False refusals (answerable) | TBD % |
-| Key facts, exact / partial match | TBD % / TBD % |
-| Mean token F1 | TBD |
-| Retrieval hit rate @4 | TBD % |
-| Judge vs annotator 1 (10 samples) | groundedness 100 % (10/10), citations 100 % (10/10); kappa undefined: all items labelled true by both |
-| Judge vs annotator 2 (10 samples) | groundedness 100 % (10/10), citations 100 % (10/10); kappa undefined: all items labelled true by both |
-| Annotator 1 vs annotator 2 (10 samples) | groundedness 100 % (10/10), citations 100 % (10/10); kappa undefined: all items labelled true by both |
-| Latency, local (20 queries) | p50 TBD ms, p95 TBD ms |
-| Latency, deployed on Render (20 queries) | p50 TBD ms, p95 TBD ms |
+| Groundedness | 100.0 % (29/29) |
+| Citation accuracy | 100.0 % (29/29) |
+| Refusal accuracy (unanswerable) | 100.0 % (5/5) |
+| False refusals (answerable) | 0.0 % (0/24) |
+| Key facts, exact / partial match | 95.8 % (23/24) / 100 % |
+| Mean token F1 | 0.543 |
+| Retrieval hit rate @4 | 100.0 % |
+| Judge vs annotator 1 (10 samples) | groundedness 100 %, citations 100 % |
+| Judge vs annotator 2 (10 samples) | groundedness 100 %, citations 100 % |
+| Annotator 1 vs annotator 2 | groundedness 100 %, citations 100 % (kappa undefined: all items labelled true by both) |
+| Latency, local (20 queries) | p50 702 ms, p95 957 ms (LLM calls only: p50 716 ms, p95 958 ms) |
+| Latency, deployed on Render (20 queries) | p50 824 ms, p95 1,047 ms, max 1,284 ms (LLM calls only: p50 825 ms, p95 1,060 ms) |
 
 ### Ablations (`eval/results/ablations.md`)
 
-| Variant | Grounded % | Citation acc. % | Refusal acc. % | Key facts exact % | Hit rate % | p50 ms |
-| --- | --- | --- | --- | --- | --- | --- |
-| baseline | TBD | TBD | TBD | TBD | TBD | TBD |
-| k = 2 | TBD | TBD | TBD | TBD | TBD | TBD |
-| k = 6 | TBD | TBD | TBD | TBD | TBD | TBD |
-| chunk 500/50 | TBD | TBD | TBD | TBD | TBD | TBD |
-| chunk 1200/150 | TBD | TBD | TBD | TBD | TBD | TBD |
-| no re-ranker | TBD | TBD | TBD | TBD | TBD | TBD |
-| plain prompt | TBD | TBD | TBD | TBD | TBD | TBD |
+| Variant | Grounded % | Citation acc. % | Refusal acc. % | Key facts exact % | Token F1 | Hit rate % | p50 ms |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | 100.0 | 100.0 | 100.0 | 95.8 | 0.543 | 100.0 | 702* |
+| k = 2 | 100.0 | 100.0 | 100.0 | 91.7 | 0.496 | 100.0 | 868 |
+| k = 6 | 100.0 | 100.0 | 100.0 | 91.7 | 0.515 | 100.0 | 837 |
+| chunk 500/50 | 96.6 | 96.6 | 100.0 | 91.7 | 0.536 | 100.0 | 838 |
+| chunk 1200/150 | 100.0 | 100.0 | 100.0 | 95.8 | 0.532 | 100.0 | 966 |
+| no re-ranker | 100.0 | 100.0 | 100.0 | 91.7 | 0.561 | 100.0 | 614 |
+| plain prompt | 93.1 | 27.6 | 40.0 | 91.7 | 0.402 | 100.0 | 1,089 |
+
+\* The baseline's ablation re-run was fully cached, so it had no fresh calls to time; its p50 is the end-to-end local figure from `eval/results/latency_local.json`. The other p50 values are pipeline-only timings of fresh calls, so compare them with each other rather than with the baseline.
+
+### Refusal-threshold sweep (`eval/results/threshold_sweep.md`)
+
+The pre-check refuses without calling the LLM when the best cosine similarity is below `MIN_RELEVANCE`. At 0.30, it catches 2 of the 5 unanswerable questions (the clearly off-topic ones: u01, capital of Australia, and u04, the prompt injection) and wrongly refuses [0] of the 24 answerable ones. The remaining 3 (company cars, share price, another company's vacation days) are topically close to the policies, pass the pre-check, and are refused by the prompt rule. Raising the threshold to catch them would start refusing answerable questions (2 at 0.50 , 3 at 0.55 and 6 at 0.60).
 
 ## 7. Discussion
 
-Update these points once you have the numbers:
+**Chosen configuration.** The baseline (k = 4, 800/100 chunks, cited prompt) achieved 100% groundedness, 100% citation accuracy and 100% refusal accuracy, with no wrong refusals. Neither fewer (k = 2) nor more (k = 6) chunks improved quality; both missed one more key fact, so k = 4 was kept.
 
-- **Chosen configuration:** explain why the baseline is the best balance. Compare quality
-  against latency and prompt size, for example whether k = 6 adds accuracy or only tokens.
-- **Re-ranker effect:** compare hit rate and citation accuracy with and without it.
-- **Chunk size:** expect 1,200 characters (about 300 tokens) to suffer because MiniLM truncates
-  input at 256 tokens. Say whether the results confirm this.
-- **Prompt:** expect the plain prompt to lose citation accuracy and refusal accuracy. This shows
-  the grounding rules matter.
-- **Failure analysis:** list the questions that failed (from `results.csv`) and why, for example
-  retrieval missed the section, the model added an unsupported detail, or a refusal was wrong.
-- **Limitations:** the corpus is small and synthetic; the LLM judge is imperfect, which is why
-  agreement is checked by hand; free-tier latency varies with Groq load and Render cold starts.
+**Prompt.** Removing the grounding and citation rules caused the largest degradation: citation accuracy fell to 27.6% and refusal accuracy to 40%, and the model answered the prompt-injection question and questions our policies don't cover. The prompt rules, not just retrieval, keep the assistant grounded.
+
+**Two-layer refusal.** The similarity pre-check catches clearly off-topic questions for free, but it measures topical similarity, not whether the policies contain the answer. Company-related questions the policies don't cover pass it and are refused by the prompt rule. The threshold sweep showed that every value from 0.25 to 0.45 catches the same two off-topic questions without refusing any answerable one; we kept 0.30, which leaves a 0.15 margin below the lowest-scoring answerable question (0.45). The other three unanswerable questions score 0.45 to 0.54, overlapping with answerable ones, so no threshold can separate them.
+
+**Re-ranking.** On this corpus the cross-encoder gave no measurable gain (hit rate is 100% with or without it). We therefore deploy without it on Render, where both models together exceeded the free instance's 512 MB. On a larger corpus with overlapping topics we expect re-ranking to matter more.
+
+**Chunk size.** 500-character chunks failed one question (q06: The answer adds 'Cairo time' to the Ramadan hours, but the source text for Ramadan (POL-HR-004) does not specify the time zone, only the standard hours in POL-HR-005 do). 1,200-character chunks matched the baseline despite MiniLM's 256-token input limit, likely because only chunk tails are truncated and each chunk is prefixed with its title and section.
+
+**Failure analysis.** The one baseline answer missing a key fact was q13 ("What is the deadline for submitting an expense claim?"). It gave the 30-day deadline but omitted that claims older than 90 days are not reimbursed. The judge still rated it grounded, because an omission is incompleteness, not hallucination.
+
+**Judge validation.** Two annotators independently checked 10 sampled answers. They agreed with each other on 10/10 for groundedness and 10/10 for citations, and each agreed with the judge on 10/10 for both. There were no disagreements. Cohen's kappa is undefined because every sampled answer was labelled correct by everyone, so there was no variation to correct for chance. That also means the check confirms the judge's positive verdicts but couldn't test whether it would catch a bad answer; a sample including weaker answers, such as from the plain-prompt ablation, would test that.
+
+**Latency.** End-to-end latency over 20 queries was p50 702 ms / p95 957 ms locally and p50 824 ms / p95 1,047 ms on Render's free tier. Most of the time is the Groq LLM call. Render adds about 120 ms at the median because of its 0.1-CPU instance and network distance, even though the deployed configuration skips re-ranking. A cold start after 15 idle minutes adds about a minute, plus about 30 seconds to load the index and model; these are excluded by a warm-up request and documented in `deployed.md`.
+
+**Limitations.** With 24 answerable questions, one question changes a metric by about 4 points, so single-question differences are not significant. The question set saturates retrieval (100% hit rate in every variant), so it can't separate retrieval strategies well. The corpus is small and synthetic, and free-tier latency varies with Groq load.

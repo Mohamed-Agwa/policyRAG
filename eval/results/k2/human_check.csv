@@ -1,0 +1,21 @@
+id,question,answer,cited,judge_grounded,judge_citations_supported,human_grounded,human_citations_supported
+q21,What is the maximum value of a gift I can accept from a business contact?,"- You may accept a single gift up to **EGP 1,000** in value. 
+- The total value of gifts from the same source may not exceed **EGP 3,000** in a calendar year. 
+
+[POL-HR-001]",POL-HR-001,True,True,,
+q04,How long is paid maternity leave?,- Female employees receive **4 months of fully paid maternity leave**【POL-HR-003】.,POL-HR-003,True,True,,
+q01,I'm 30 years old and have 4 years of total service. How many annual leave days do I get per year?,"- You are under age 50 and have less than 10 years of total service, so you fall into the first tier of the Annual Leave entitlement, which provides **21 working days per year** of annual leave. 【POL-HR-003】",POL-HR-003,True,True,,
+q09,"How many days per year can I work from abroad, and how far in advance must I ask?","- You may work from outside Egypt for up to **20 working days per calendar year**【POL-HR-005】. 
+- The request must be submitted in PeopleHub **at least 15 working days in advance**【POL-HR-005】.",POL-HR-005,True,True,,
+q08,"How many days a week do hybrid employees work in the office, and which days are anchor days?","- Hybrid employees work **3 days per week** in the office【POL-HR-005】. 
+- The **anchor days** are **Monday and Wednesday**【POL-HR-005】.",POL-HR-005,True,True,,
+q20,What is the annual learning budget per employee?,"- Each employee receives an annual learning budget of **EGP 15,000** for courses, books, conferences, and online learning platforms related to their role. [POL-HR-008]",POL-HR-008,True,True,,
+q05,What compensation do I get if I have to work on a public holiday?,"- You may receive **double pay** for the hours worked on the holiday, paid with the next month’s payroll, **or** 
+- You can take a **substitute day off** that must be taken within **30 days** of the holiday, with manager approval. 
+- Holiday work of less than **2 hours counts as half a day** for compensation purposes. 
+- If you are on the formal on‑call rotation, you also receive the on‑call allowance described in the Engineering on‑call guidelines. 
+
+[POL-HR-004]",POL-HR-004,True,True,,
+q23,When do salary increases take effect after the annual review?,"- Salary increases become effective on **1 April** each year, following the annual review and rating process. 【POL-HR-007】",POL-HR-007,True,True,,
+q03,Do I need a medical certificate if I'm sick for 2 days?,- No medical certificate is required for a 2‑day sickness; you can self‑certify the leave. [POL-HR-003],POL-HR-003,True,True,,
+q10,How much is the monthly internet stipend for hybrid employees?,- Hybrid employees receive a monthly internet stipend of **EGP 600** [POL-HR-005] [POL-HR-008],POL-HR-005;POL-HR-008,True,True,,
