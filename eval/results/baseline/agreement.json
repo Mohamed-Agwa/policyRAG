@@ -1,0 +1,40 @@
+{
+  "grounded": {
+    "judge_vs_annotator1": {
+      "n": 10,
+      "agreement_pct": 100.0,
+      "kappa": null
+    },
+    "judge_vs_annotator2": {
+      "n": 10,
+      "agreement_pct": 100.0,
+      "kappa": null
+    },
+    "annotator1_vs_annotator2": {
+      "n": 10,
+      "agreement_pct": 100.0,
+      "kappa": null
+    },
+    "human_disagreements": []
+  },
+  "citations": {
+    "judge_vs_annotator1": {
+      "n": 10,
+      "agreement_pct": 100.0,
+      "kappa": null
+    },
+    "judge_vs_annotator2": {
+      "n": 10,
+      "agreement_pct": 100.0,
+      "kappa": null
+    },
+    "annotator1_vs_annotator2": {
+      "n": 10,
+      "agreement_pct": 100.0,
+      "kappa": null
+    },
+    "human_disagreements": []
+  },
+  "groundedness_agreement_pct": 100.0,
+  "citation_agreement_pct": 100.0
+}
