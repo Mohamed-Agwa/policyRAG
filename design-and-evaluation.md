@@ -101,7 +101,11 @@ unit-tested and switched off for ablations.
 **Judge:** `qwen/qwen3.8-27b` on Groq (thinking hidden) judges answers from `openai/gpt-oss-120b`. Using a
 different model family reduces self-preference bias. The judge runs at temperature 0 with a
 fixed rubric and must return JSON. To validate it, 10 answers are sampled (seed 42) and checked
-by hand, and the agreement is reported (`eval/agreement.py`).
+by hand by two annotators independently, and the agreement is reported (`eval/agreement.py`).
+The second annotator labels a blind copy without the judge's verdicts or the first annotator's
+labels (`eval/make_annotation_sheet.py`). We report judge-vs-human agreement for each annotator
+and inter-annotator agreement (percent agreement and Cohen's kappa); disagreements were
+discussed and resolved.
 
 **Reproducibility:**
 - Fixed seed 42.

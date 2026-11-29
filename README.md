@@ -163,7 +163,9 @@ python -m eval.ablations
 # 4) Judge vs human agreement: fill in the human_* columns of
 #    eval/results/baseline/human_check.csv (true/false), then:
 python -m eval.agreement
-
+#    Second annotator: create a blind copy (no judge verdicts, no first labels),
+#    fill it in, then run eval.agreement again for inter-annotator agreement:
+python -m eval.make_annotation_sheet
 
 # 5) Refusal-threshold sweep: no LLM calls, no API key needed
 python -m eval.threshold_sweep
