@@ -127,7 +127,9 @@ Baseline: k = 4, re-ranker on, chunks of 800/100, cited prompt. Run on TBD (date
 | Key facts, exact / partial match | TBD % / TBD % |
 | Mean token F1 | TBD |
 | Retrieval hit rate @4 | TBD % |
-| Judge vs human agreement (10 samples) | groundedness TBD %, citations TBD % |
+| Judge vs annotator 1 (10 samples) | groundedness 100 % (10/10), citations 100 % (10/10); kappa undefined: all items labelled true by both |
+| Judge vs annotator 2 (10 samples) | groundedness 100 % (10/10), citations 100 % (10/10); kappa undefined: all items labelled true by both |
+| Annotator 1 vs annotator 2 (10 samples) | groundedness 100 % (10/10), citations 100 % (10/10); kappa undefined: all items labelled true by both |
 | Latency, local (20 queries) | p50 TBD ms, p95 TBD ms |
 | Latency, deployed on Render (20 queries) | p50 TBD ms, p95 TBD ms |
 
